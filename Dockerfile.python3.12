@@ -1,0 +1,18 @@
+FROM scratch
+ADD x86_64/10227985c8c72e44a3de738539d46103c0ead4f89c6c632c25be7911640bac3c.tar.xz /
+ADD x86_64/6d8eb75c29f323e3a36690d6e34d43544385152b96b288c257331df977992532.tar.xz /
+ADD x86_64/6e31e7b5775ff2ea574d4ac60df45fab988e8f701bc446c6fd8a597c0a3bae94.tar.xz /
+ADD x86_64/9fe22592e1cf552170657e9d82bf54f75d9d86b1cbfeed41f0884dc4fe451ae2.tar.xz /
+ADD x86_64/e147c58e52485dd13c176d846d26be88596b9aa8da0d0fbf5f24d75f2f86f190.tar.xz /
+ADD x86_64/e2883e8bffaa2537be4bd017e3b08d320c8794441e66997de1f41ba82bedf480.tar.xz /
+
+ENV LANG=en_US.UTF-8
+ENV TZ=:/etc/localtime
+ENV PATH=/var/lang/bin:/usr/local/bin:/usr/bin/:/bin:/opt/bin
+ENV LD_LIBRARY_PATH=/var/lang/lib:/lib64:/usr/lib64:/var/runtime:/var/runtime/lib:/var/task:/var/task/lib:/opt/lib
+ENV LAMBDA_TASK_ROOT=/var/task
+ENV LAMBDA_RUNTIME_DIR=/var/runtime
+
+WORKDIR /var/task
+
+ENTRYPOINT ["/lambda-entrypoint.sh"]
