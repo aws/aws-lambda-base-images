@@ -1,0 +1,26 @@
+FROM scratch
+
+ADD 66db03ff9008979f4c9f80797906c1215ca095da536cc47ed293355ec216276c.tar.xz /
+ADD 6d8eb75c29f323e3a36690d6e34d43544385152b96b288c257331df977992532.tar.xz /
+ADD 72f5230a0dc54dfcb3f811eeac980f0ae12cbea9a4260451e7a18cf39011c16a.tar.xz /
+ADD 7e4651e8cf8cc28533ff1b1e9cd0f07333980922cdee558069c3d75cad51d99d.tar.xz /
+ADD 8090d0342a90661daba8d2ece487bd6b89c3be676b2fd9dfece8caba611daac2.tar.xz /
+ADD 9a3434127f4a6b1909ce61bf7da516de25b3b5aa5f14f0d311948c0b917dd12e.tar.xz /
+ADD e94650d42bc55ce00d024dabae0e9e710e1c1225424e3ee1b07ff119b04441e0.tar.xz /
+ADD fc31cc7930b1e429dc1a35d861dabb2174ce43177f672966eb785e82b009b265.tar.xz /
+
+ENV LANG=en_US.UTF-8
+ENV TZ=:/etc/localtime
+ENV PATH=/var/lang/bin:/usr/local/bin:/usr/bin/:/bin:/opt/bin
+ENV LD_LIBRARY_PATH=/var/lang/lib:/lib64:/usr/lib64:/var/runtime:/var/runtime/lib:/var/task:/var/task/lib:/opt/lib
+ENV LAMBDA_TASK_ROOT=/var/task
+ENV LAMBDA_RUNTIME_DIR=/var/runtime
+ENV DOTNET_VERSION=9.0.23
+ENV DOTNET_RUNNING_IN_CONTAINER=true
+ENV DOTNET_ROOT=/var/lang/bin
+ENV DOTNET_NOLOGO=true
+ENV DOTNET_CLI_TELEMETRY_OPTOUT=true
+
+WORKDIR /var/task
+
+ENTRYPOINT ["/lambda-entrypoint.sh"]
